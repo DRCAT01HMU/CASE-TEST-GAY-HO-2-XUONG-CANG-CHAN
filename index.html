@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Lâm Sàng: Gãy Hở 2 Xương Cẳng Chân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+        .explanation {
+            transition: all 0.3s ease-in-out;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 10vw; /* Responsive font size */
+            font-weight: 800; /* Extra bold */
+            color: rgba(156, 163, 175, 0.25); /* gray-400 with more opacity */
+            pointer-events: none; /* Allows clicking through the watermark */
+            z-index: 9999; /* Places it in front of all content */
+            white-space: nowrap; /* Prevents wrapping */
+            user-select: none; /* Prevents selection */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-blue-800 uppercase tracking-wide">Gãy hở hai xương cẳng chân</h1>
+            <p class="text-lg text-gray-600 mt-3">Trắc Nghiệm Tình Huống Lâm Sàng</p>
+            <p class="text-sm text-gray-500 mt-4 font-bold">Biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhât</p>
+        </header>
+
+        <main id="quiz-container" class="bg-white p-6 md:p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+            <!-- Quiz content will be injected here by JavaScript -->
+        </main>
+
+        <div id="results-container" class="hidden max-w-4xl mx-auto mt-6 text-center">
+            <h2 class="text-2xl font-bold">Kết quả của bạn</h2>
+            <p id="score" class="text-3xl font-bold text-blue-600 my-4"></p>
+            <p id="feedback" class="text-lg"></p>
+        </div>
+
+        <div class="flex justify-center gap-4 mt-8">
+            <button id="submit-btn" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-transform transform hover:scale-105">
+                Kiểm Tra Đáp Án
+            </button>
+            <button id="reset-btn" class="bg-gray-500 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 transition-transform transform hover:scale-105 hidden">
+                Làm Lại
+            </button>
+        </div>
+
+        <footer class="text-center mt-12 py-4">
+            <p class="font-bold text-lg text-gray-800">Chúc các em học tốt</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                id: 1,
+                title: "TÌNH HUỐNG LÂM SÀNG 1",
+                scenario: "Bệnh nhân nữ, 72 tuổi, tiền sử đái tháo đường type 2 và loãng xương, vào viện sau khi trượt chân ngã tại nhà. Bệnh nhân đau nhiều và không thể đứng dậy. Khám tại chỗ thấy có một vết thương rách da khoảng 0.5 cm ở mặt trước trong cẳng chân trái, gọn sạch, chảy ít máu, có thể thấy đầu xương nhọn ngay dưới da. Cẳng chân sưng nề nhẹ, không biến dạng rõ. Mạch ngoại vi rõ, cảm giác vận động các ngón bình thường. Dấu hiệu sinh tồn ổn định. X-quang cho thấy gãy chéo xoắn 1/3 dưới hai xương cẳng chân.",
+                questions: [
+                    {
+                        question: "1. Phân độ gãy hở của bệnh nhân này theo Gustilo-Anderson là gì?",
+                        options: ["Độ I", "Độ II", "Độ IIIA", "Không phải gãy hở, chỉ là vết thương phần mềm kèm theo"],
+                        answer: "A",
+                        explanation: "Bệnh nhân có vết thương < 1 cm, gọn sạch, cơ chế chấn thương năng lượng thấp (ngã), và gãy xương đơn giản (chéo xoắn). Đây là những đặc điểm điển hình của gãy hở Độ I theo phân loại Gustilo-Anderson. Vết thương này được cho là do đầu xương nhọn chọc thủng da từ trong ra."
+                    },
+                    {
+                        question: "2. Ngoài việc dùng kháng sinh (ví dụ: Cefazolin) và phòng uốn ván, bước xử trí cấp cứu quan trọng nhất tại phòng mổ là gì?",
+                        options: ["Rửa vết thương bằng povidone-iodine và đóng kín da ngay lập tức", "Cắt lọc ngoại khoa chính thức và rửa sạch ổ gãy", "Đặt dẫn lưu vào vết thương và bó bột", "Chờ đợi phần mềm ổn định rồi mới can thiệp"],
+                        answer: "B",
+                        explanation: "Nguyên tắc cơ bản trong xử trí gãy hở là phải phẫu thuật cắt lọc và rửa sạch vết thương càng sớm càng tốt. Thủ thuật này bao gồm việc mở rộng vết thương, lấy bỏ dị vật, cắt lọc các mô dập nát, hoại tử và rửa kỹ ổ gãy bằng một lượng lớn dung dịch (thường là nước muối sinh lý). Điều này làm giảm tải lượng vi khuẩn và nguy cơ nhiễm trùng. Theo guideline của BOAST 4, việc này cần được thực hiện khẩn cấp."
+                    },
+                    {
+                        question: "3. Xem xét tuổi tác, bệnh nền (đái tháo đường, loãng xương) và vị trí gãy ở 1/3 dưới, lựa chọn phương pháp cố định xương nào là hợp lý và ít biến chứng nhất cho bệnh nhân này?",
+                        options: ["Đóng đinh nội tủy có chốt", "Kết hợp xương bằng nẹp vít khóa ít xâm lấn (MIPO)", "Bó bột chức năng Sarmiento", "Kéo liên tục qua xương gót"],
+                        answer: "A",
+                        explanation: "Mặc dù gãy ở 1/3 dưới có thể là một thách thức, đinh nội tủy vẫn là một lựa chọn ưu việt vì nó là phương tiện chịu lực dọc trục, cho phép tỳ đè sớm, điều rất quan trọng ở người lớn tuổi để tránh các biến chứng do nằm lâu. Các thiết kế đinh hiện đại có nhiều lỗ chốt ở đầu xa, giúp cố định vững chắc cả những gãy ở gần khớp cổ chân. Việc này giúp bệnh nhân phục hồi chức năng nhanh hơn."
+                    },
+                    {
+                        question: "4. Biến chứng muộn nào có nguy cơ xảy ra cao nhất ở vị trí gãy 1/3 dưới xương chày, đặc biệt trên cơ địa của bệnh nhân này?",
+                        options: ["Hội chứng chèn ép khoang", "Tổn thương thần kinh mác chung", "Viêm xương", "Chậm liền xương hoặc khớp giả"],
+                        answer: "D",
+                        explanation: "Vùng 1/3 dưới xương chày có nguồn cấp máu nghèo nàn hơn so với các đoạn khác. Kết hợp với các yếu tố nguy cơ như tuổi cao, loãng xương và đái tháo đường (ảnh hưởng đến vi mạch), nguy cơ chậm liền xương hoặc hình thành khớp giả là rất cao. Mặc dù đây là gãy hở độ I, nguy cơ nhiễm trùng vẫn tồn tại, nhưng vấn đề về liền xương là nổi cộm nhất."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "TÌNH HUỐNG LÂM SÀNG 2",
+                scenario: "Bệnh nhân nam, 45 tuổi, là nông dân, vào viện vì bị máy cày cuốn vào chân phải. Tại hiện trường, cẳng chân biến dạng nặng, có vết thương rộng khoảng 12 cm, lóc da, dập nát cơ, lộ nhiều mảnh xương vỡ, dính đầy đất và rơm rạ. Bệnh nhân được sơ cứu bằng garo và chuyển đến bệnh viện. Khi nhập viện, bệnh nhân lơ mơ, da nhợt, vã mồ hôi. Dấu hiệu sinh tồn: Mạch 130 lần/phút, Huyết áp 80/50 mmHg. Mạch mu chân và chày sau không bắt được, bàn chân lạnh. X-quang: gãy nát phức tạp nhiều tầng 1/3 giữa hai xương cẳng chân phải.",
+                questions: [
+                    {
+                        question: "1. Dựa trên thông tin lâm sàng, phân độ gãy hở theo Gustilo-Anderson của bệnh nhân này ít nhất là gì?",
+                        options: ["Độ II", "Độ IIIA", "Độ IIIB", "Độ IIIC"],
+                        answer: "D",
+                        explanation: "Gãy hở độ IIIC được định nghĩa là bất kỳ gãy hở nào có kèm theo tổn thương mạch máu lớn cần phải can thiệp sửa chữa để cứu chi, bất kể mức độ tổn thương phần mềm. Bệnh nhân này có các dấu hiệu lâm sàng rõ ràng của thiếu máu chi cấp tính (mạch không bắt được, bàn chân lạnh), chỉ ra tổn thương mạch máu lớn."
+                    },
+                    {
+                        question: "2. Theo nguyên tắc ATLS, ưu tiên hàng đầu trong xử trí bệnh nhân này là gì?",
+                        options: ["Chụp CT-Angiography để xác định vị trí tổn thương mạch máu", "Phẫu thuật cắt lọc vết thương và cố định xương ngay lập tức", "Hồi sức chống sốc bằng truyền dịch và máu", "Tiêm ngay một liều kháng sinh phổ rộng"],
+                        answer: "C",
+                        explanation: "Bệnh nhân đang trong tình trạng sốc mất máu (mạch nhanh, huyết áp tụt, lơ mơ), đây là một tình trạng đe dọa tính mạng. Theo nguyên tắc ATLS (A-B-C-D-E), ưu tiên số một là kiểm soát tuần hoàn, bao gồm việc thiết lập đường truyền tĩnh mạch lớn, truyền dịch tinh thể, truyền máu để ổn định huyết động. Mọi can thiệp khác chỉ được tiến hành sau khi hoặc đồng thời với việc hồi sức."
+                    },
+                    {
+                        question: "3. Trong phác đồ kháng sinh ban đầu, ngoài Cephalosporin thế hệ 1 và Aminoglycoside cho gãy hở độ III, cần bổ sung thêm kháng sinh nào do đặc thù của môi trường tai nạn?",
+                        options: ["Vancomycin", "Metronidazole", "Penicillin", "Doxycycline"],
+                        answer: "C",
+                        explanation: "Guideline của BOAST 4 và các tài liệu chuyên ngành khác đặc biệt nhấn mạnh việc bổ sung Penicillin (hoặc một kháng sinh có phổ kỵ khí tương tự) cho các vết thương gãy hở xảy ra trong môi trường nông trại, có nguy cơ cao nhiễm vi khuẩn kỵ khí, đặc biệt là Clostridium perfringens gây hoại thư sinh hơi."
+                    },
+                    {
+                        question: "4. Trong phòng mổ, sau khi hồi sức và xác định có tổn thương động mạch chày sau, thứ tự can thiệp nào là hợp lý nhất?",
+                        options: ["Cố định xương bằng đinh nội tủy -> Phục hồi mạch máu -> Cắt lọc phần mềm", "Cắt lọc phần mềm -> Phục hồi mạch máu -> Cố định xương bằng khung cố định ngoài", "Cố định xương tạm thời bằng khung cố định ngoài -> Phục hồi mạch máu -> Cắt lọc phần mềm triệt để", "Phục hồi mạch máu -> Cắt lọc phần mềm -> Cố định xương bằng nẹp vít"],
+                        answer: "C",
+                        explanation: "Trong gãy hở độ IIIC, thời gian thiếu máu là yếu tố quyết định khả năng cứu chi. Quy trình chuẩn là: (1) Cố định xương một cách nhanh chóng và tạm thời, thường bằng khung cố định ngoài, để ổn định chiều dài và trục của chi, tránh làm tổn thương thêm miệng nối mạch máu. (2) Phục hồi lưu thông mạch máu càng sớm càng tốt. (3) Sau khi tái tưới máu, tiến hành cắt lọc triệt để các mô hoại tử. Cố định ngoài cho phép tiếp cận và chăm sóc vết thương phần mềm dễ dàng sau đó."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "TÌNH HUỐNG LÂM SÀNG 3",
+                scenario: "Bệnh nhân nam, 35 tuổi, công nhân xây dựng, ngã từ giàn giáo cao 4 mét. Đưa vào viện trong tình trạng tỉnh, đau dữ dội cẳng chân trái. Khám lâm sàng: cẳng chân trái biến dạng, sưng nề nhiều, có vết thương rách da lớn ở mặt trước trong, kích thước khoảng 15 cm, mất một mảng da và cơ, lộ xương chày gãy nát. Vết thương dính nhiều cát và xi măng. Mạch mu chân và chày sau bắt yếu hơn bên đối diện. X-quang: gãy nát phức tạp 1/3 giữa xương chày, gãy chéo xương mác cùng mức.",
+                questions: [
+                    {
+                        question: "1. Bệnh nhân này được chẩn đoán là gãy hở Gustilo-Anderson Độ IIIB. Chẩn đoán này dựa trên đặc điểm nào?",
+                        options: ["Kích thước vết thương > 10 cm", "Mức độ ô nhiễm nặng", "Gãy xương phức tạp, nhiều mảnh", "Mất mô mềm rộng, không đủ để che phủ xương gãy"],
+                        answer: "D",
+                        explanation: "Đặc điểm quyết định của gãy hở Độ IIIB là tình trạng mất mô mềm (da, cơ) nghiêm trọng đến mức không thể đóng kín vết thương để che phủ xương gãy sau khi cắt lọc, và đòi hỏi phải có can thiệp tạo hình phức tạp (ví dụ: vạt da-cơ tại chỗ hoặc vạt tự do) để che phủ. Các yếu tố khác như kích thước vết thương, ô nhiễm, kiểu gãy là đặc điểm chung của độ III, nhưng chính sự thiếu hụt phần mềm mới phân biệt IIIB với IIIA."
+                    },
+                    {
+                        question: "2. Phương pháp cố định xương ban đầu phù hợp nhất cho bệnh nhân này là gì?",
+                        options: ["Đóng đinh nội tủy không doa", "Cố định ngoài bắc cầu qua khớp cổ chân", "Kết hợp xương bằng nẹp vít MIPO", "Bó bột rạch dọc"],
+                        answer: "B",
+                        explanation: "Trong gãy hở Độ IIIB với tổn thương phần mềm nặng, cố định ngoài là phương pháp được ưu tiên. Nó cung cấp sự ổn định cần thiết cho xương gãy mà không cần đặt thêm dụng cụ kim loại vào vùng vết thương đang bị ô nhiễm và tổn thương nặng. Cố định ngoài cho phép các bác sĩ dễ dàng tiếp cận để cắt lọc, rửa vết thương nhiều lần và thực hiện các phẫu thuật che phủ phần mềm sau này. Việc bắc cầu qua khớp cổ chân giúp giảm thiểu áp lực lên vùng gãy và phần mềm bị tổn thương."
+                    },
+                    {
+                        question: "3. Theo các guideline hiện đại (BOAST 4), việc che phủ mô mềm cho vết thương này nên được thực hiện như thế nào?",
+                        options: ["Chờ vết thương lên mô hạt rồi ghép da mỏng", "Cố gắng khâu kín da ngay thì đầu sau khi cắt lọc", "Phối hợp với chuyên khoa phẫu thuật tạo hình để lên kế hoạch che phủ bằng vạt trong vòng 72 giờ", "Sử dụng hệ thống hút áp lực âm (VAC) cho đến khi vết thương tự liền"],
+                        answer: "C",
+                        explanation: "Guideline BOAST 4 nhấn mạnh tầm quan trọng của việc lập kế hoạch sớm và phối hợp với phẫu thuật viên tạo hình. Với các tổn thương độ IIIB, việc che phủ xương lộ bằng một vạt có tưới máu tốt nên được thực hiện sớm, lý tưởng là trong vòng 72 giờ đến 7 ngày sau chấn thương. Điều này giúp giảm nguy cơ nhiễm trùng, thúc đẩy liền xương và cải thiện kết quả cuối cùng."
+                    },
+                    {
+                        question: "4. Biến chứng lâu dài nào là thách thức lớn nhất và thường gặp nhất sau gãy hở độ IIIB ở cẳng chân?",
+                        options: ["Cứng khớp gối", "Teo cơ tứ đầu đùi", "Viêm tủy xương mạn tính", "Can lệch gấp góc ra sau"],
+                        answer: "C",
+                        explanation: "Viêm tủy xương mạn tính là biến chứng đáng sợ và khó điều trị nhất của gãy hở nặng. Mặc dù đã có những tiến bộ trong phẫu thuật và kháng sinh, tỷ lệ nhiễm trùng sâu và viêm xương sau gãy hở độ IIIB vẫn còn cao. Nó thường đòi hỏi nhiều cuộc phẫu thuật, điều trị kháng sinh kéo dài, và có thể dẫn đến không liền xương, thậm chí là cắt cụt chi."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "TÌNH HUỐNG LÂM SÀNG 4",
+                scenario: "Bệnh nhân nam, 19 tuổi, được đưa đến viện sau một tai nạn mô tô, đập cẳng chân trái vào dải phân cách. Bệnh nhân tỉnh, đau dữ dội, cẳng chân trái biến dạng gập góc ra trước. Khám thấy một vết thương ngang 2 cm ở mặt trước trong, chảy dịch tủy xương. Toàn bộ cẳng chân sưng nề rất nhanh, căng cứng. Bệnh nhân than phiền cảm giác 'kim châm' ở các ngón chân. Đau tăng dữ dội khi gập duỗi thụ động các ngón chân. Mạch mu chân bắt rất yếu. X-quang: gãy ngang 1/3 giữa hai xương cẳng chân. Dấu hiệu sinh tồn ổn định.",
+                questions: [
+                    {
+                        question: "1. Ngoài chẩn đoán gãy hở hai xương cẳng chân, tình trạng lâm sàng này gợi ý mạnh mẽ nhất đến biến chứng cấp tính nào?",
+                        options: ["Tổn thương động mạch chày trước", "Sốc nhiễm trùng", "Hội chứng chèn ép khoang", "Tắc mạch mỡ"],
+                        answer: "C",
+                        explanation: "Bệnh nhân có đầy đủ các dấu hiệu kinh điển của hội chứng chèn ép khoang: cẳng chân sưng nề nhanh và căng cứng, đau không tương xứng, rối loạn cảm giác (kim châm), và đặc biệt là đau khi vận động thụ động các ngón chân. Đây là một cấp cứu ngoại khoa cần được xử trí ngay lập tức."
+                    },
+                    {
+                        question: "2. Thái độ xử trí phẫu thuật nào là đúng đắn và khẩn cấp nhất cho bệnh nhân này?",
+                        options: ["Nắn chỉnh và bó bột, theo dõi sát áp lực khoang", "Mổ cố định xương bằng đinh nội tủy ngay lập tức, sau đó theo dõi chèn ép khoang", "Mổ rạch cân giải áp tất cả các khoang và cố định xương gãy", "Chỉ rạch cân giải áp, trì hoãn việc cố định xương sau vài ngày"],
+                        answer: "C",
+                        explanation: "Khi đã có chẩn đoán xác định hội chứng chèn ép khoang, phẫu thuật rạch cân giải áp là bắt buộc và không thể trì hoãn. Đồng thời, xương gãy cũng cần được cố định vững chắc để giảm đau, giảm sưng nề và bảo vệ các cấu trúc phần mềm đã được giải áp7. Việc cố định xương (thường bằng cố định ngoài trong bối cảnh này) và rạch cân được tiến hành trong cùng một cuộc mổ cấp cứu."
+                    },
+                    {
+                        question: "3. Khi thực hiện rạch cân giải áp cho cẳng chân, phẫu thuật viên thường sử dụng đường mổ nào để có thể giải phóng cả 4 khoang?",
+                        options: ["Một đường rạch duy nhất ở mặt trước trong", "Một đường rạch duy nhất ở mặt ngoài", "Hai đường rạch: một ở mặt trước ngoài và một ở mặt sau trong", "Bốn đường rạch nhỏ trực tiếp trên mỗi khoang"],
+                        answer: "C",
+                        explanation: "Kỹ thuật rạch cân tiêu chuẩn và an toàn nhất cho cẳng chân là sử dụng hai đường mổ. (1) Một đường rạch dài ở mặt trước-ngoài cho phép giải phóng khoang trước và khoang ngoài. (2) Một đường rạch dài ở mặt sau-trong cho phép giải phóng khoang sau nông và khoang sau sâu. Cách tiếp cận này đảm bảo giải áp triệt để và tránh làm tổn thương các cấu trúc thần kinh mạch máu quan trọng."
+                    },
+                    {
+                        question: "4. Nếu phẫu thuật rạch cân giải áp bị trì hoãn quá 12 giờ, biến chứng nào có khả năng xảy ra cao nhất?",
+                        options: ["Chậm liền xương", "Hoại tử cơ và tổn thương thần kinh không hồi phục", "Nhiễm trùng huyết từ vết thương hở", "Can lệch xoay ngoài"],
+                        answer: "B",
+                        explanation: "Mô cơ và thần kinh rất nhạy cảm với tình trạng thiếu oxy. Thời gian thiếu máu kéo dài sẽ dẫn đến hoại tử không hồi phục8. Hậu quả là các cơ trong khoang sẽ bị xơ hóa, co rút (dẫn đến di chứng co rút Volkmann ở cẳng chân), mất chức năng vĩnh viễn và bệnh nhân có thể bị đau thần kinh mạn tính. Trong trường hợp nặng, có thể phải cắt cụt chi9."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "TÌNH HUỐNG LÂM SÀNG 5",
+                scenario: "Bệnh nhân nam, 33 tuổi, bị tai nạn giao thông. Bệnh nhân không đến bệnh viện ngay mà tự đắp lá cây. 3 ngày sau, bệnh nhân nhập viện trong tình trạng sốt cao 39°C, vẻ mặt nhiễm trùng. Cẳng chân phải sưng to, vết thương ở 1/3 giữa chảy nhiều mủ vàng, hôi thối, xung quanh tấy đỏ lan rộng. X-quang: Gãy chéo 1/3 giữa hai xương cẳng chân, di lệch nhiều.",
+                questions: [
+                    {
+                        question: "1. Tình trạng của bệnh nhân được chẩn đoán là gì?",
+                        options: ["Gãy hở độ IIIB đến sớm", "Gãy hở nhiễm trùng đến muộn", "Viêm mô tế bào lan tỏa không kèm gãy xương", "Hoại thư sinh hơi"],
+                        answer: "B",
+                        explanation: "Bệnh nhân đến viện sau 8 giờ được coi là đến muộn. Với các dấu hiệu toàn thân (sốt, vẻ mặt nhiễm trùng) và tại chỗ (vết thương chảy mủ, hôi, viêm tấy lan rộng), chẩn đoán rõ ràng là một gãy hở đã bị nhiễm trùng do đến muộn và xử trí ban đầu không đúng cách."
+                    },
+                    {
+                        question: "2. Chiến lược điều trị phẫu thuật nào là phù hợp và cấp thiết nhất trong giai đoạn đầu?",
+                        options: ["Đóng đinh nội tủy ngay để cố định vững chắc ổ gãy", "Cắt lọc triệt để, rửa sạch, đặt khung cố định ngoài và để hở vết thương", "Cắt lọc, đặt các hạt kháng sinh (antibiotic beads) và bó bột ngay", "Chỉ dùng kháng sinh tĩnh mạch liều cao, trì hoãn phẫu thuật cho đến khi hết sốt"],
+                        answer: "B",
+                        explanation: "Nguyên tắc vàng trong xử trí gãy hở nhiễm trùng là 'cắt lọc, cắt lọc và cắt lọc'. Cần phẫu thuật cấp cứu để loại bỏ toàn bộ ổ mủ, mô hoại tử, dị vật (lá cây), và rửa sạch ổ gãy. Kết hợp xương bên trong (đinh, nẹp) là chống chỉ định tuyệt đối trong môi trường nhiễm trùng cấp. Cố định ngoài là phương pháp lý tưởng vì nó giữ vững xương mà không đặt thêm dị vật vào ổ nhiễm trùng, đồng thời cho phép để hở vết thương để dẫn lưu mủ và chăm sóc tại chỗ."
+                    },
+                    {
+                        question: "3. Sau nhiều lần phẫu thuật cắt lọc, vết thương đã sạch, không còn chảy mủ, và bắt đầu lên mô hạt. Bệnh nhân được lên kế hoạch phẫu thuật thì hai. Thủ thuật nào sau đây thường được thực hiện để giải quyết khuyết hổng xương và thúc đẩy liền xương?",
+                        options: ["Ghép xương tự thân", "Bơm xi măng kháng sinh vào ổ gãy", "Tiếp tục giữ khung cố định ngoài cho đến khi xương tự liền", "Cắt ngắn chi để hai đầu xương chạm vào nhau"],
+                        answer: "A",
+                        explanation: "Sau khi đã kiểm soát được nhiễm trùng, vấn đề tiếp theo là làm liền xương. Ghép xương tự thân, thường được lấy từ mào chậu, được coi là 'tiêu chuẩn vàng'. Xương tự thân cung cấp cả 3 yếu tố cần thiết cho quá trình liền xương: tế bào tạo xương, khung nền cho xương mới phát triển, và các yếu tố tăng trưởng."
+                    },
+                    {
+                        question: "4. Trong quá trình điều trị gãy hở nhiễm trùng, việc theo dõi các chỉ số viêm trong máu như Bạch cầu (WBC) và Protein phản ứng C (CRP) có ý nghĩa gì?",
+                        options: ["Giúp chẩn đoán xác định loại vi khuẩn gây bệnh", "Giúp quyết định thời điểm tháo bỏ khung cố định ngoài", "Đánh giá đáp ứng với điều trị và định hướng thời điểm phẫu thuật thì hai", "Không có giá trị vì các chỉ số này luôn tăng sau chấn thương"],
+                        answer: "C",
+                        explanation: "Mặc dù WBC và CRP không đặc hiệu, việc theo dõi diễn tiến của chúng theo thời gian là rất hữu ích. Khi điều trị (cắt lọc, kháng sinh) có hiệu quả, các chỉ số này sẽ giảm dần về mức bình thường. Sự ổn định của các chỉ số viêm ở mức thấp là một trong những tiêu chí quan trọng, bên cạnh tình trạng lâm sàng của vết thương, để quyết định rằng nhiễm trùng đã được kiểm soát và có thể an toàn tiến hành các phẫu thuật tái tạo (ghép xương, kết hợp xương bên trong)."
+                    }
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const submitBtn = document.getElementById('submit-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreEl = document.getElementById('score');
+        const feedbackEl = document.getElementById('feedback');
+
+        function buildQuiz() {
+            quizData.forEach((caseData, caseIndex) => {
+                const caseElement = document.createElement('div');
+                caseElement.classList.add('mb-10');
+                if (caseIndex < quizData.length - 1) {
+                    caseElement.classList.add('border-b', 'pb-6');
+                }
+
+                caseElement.innerHTML = `
+                    <h2 class="text-2xl font-bold text-blue-700 mb-2">${caseData.title}</h2>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                        <p class="text-gray-700">${caseData.scenario.replace(/\n/g, '<br>')}</p>
+                    </div>
+                `;
+
+                caseData.questions.forEach((questionData, questionIndex) => {
+                    const questionId = `case${caseIndex}-q${questionIndex}`;
+                    const questionElement = document.createElement('div');
+                    questionElement.classList.add('mb-6');
+                    questionElement.setAttribute('data-answer', questionData.answer);
+
+                    let optionsHTML = '';
+                    questionData.options.forEach((option, optionIndex) => {
+                        const optionLetter = String.fromCharCode(65 + optionIndex);
+                        optionsHTML += `
+                            <label for="${questionId}-o${optionIndex}" class="flex items-center p-3 rounded-lg border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors duration-200">
+                                <input type="radio" id="${questionId}-o${optionIndex}" name="${questionId}" value="${optionLetter}" class="mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                <span class="flex-1">${optionLetter}. ${option}</span>
+                            </label>
+                        `;
+                    });
+
+                    questionElement.innerHTML = `
+                        <p class="font-semibold text-lg mb-3">${questionData.question}</p>
+                        <div class="space-y-2 options-container">
+                            ${optionsHTML}
+                        </div>
+                        <div id="explanation-${questionId}" class="explanation hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-3 rounded-r-lg space-y-2">
+                            <p><strong class="font-semibold text-green-700">Đáp án đúng: ${questionData.answer}</strong></p>
+                            <p><strong class="font-semibold">Giải thích:</strong> ${questionData.explanation}</p>
+                        </div>
+                    `;
+                    caseElement.appendChild(questionElement);
+                });
+
+                quizContainer.appendChild(caseElement);
+            });
+        }
+
+        function showResults() {
+            let score = 0;
+            const totalQuestions = quizData.reduce((total, caseItem) => total + caseItem.questions.length, 0);
+
+            quizData.forEach((caseData, caseIndex) => {
+                caseData.questions.forEach((questionData, questionIndex) => {
+                    const questionId = `case${caseIndex}-q${questionIndex}`;
+                    const questionElement = quizContainer.querySelector(`input[name="${questionId}"]`)?.closest('.mb-6');
+                    
+                    if (!questionElement) return;
+
+                    const correctAnswer = questionData.answer;
+                    const selectedOption = questionElement.querySelector(`input[name="${questionId}"]:checked`);
+                    
+                    const optionsContainer = questionElement.querySelector('.options-container');
+                    const allLabels = optionsContainer.querySelectorAll('label');
+
+                    allLabels.forEach(label => {
+                        const input = label.querySelector('input');
+                        input.disabled = true;
+                        
+                        if (input.value === correctAnswer) {
+                            label.classList.remove('border-gray-200', 'hover:bg-gray-50');
+                            label.classList.add('bg-green-100', 'border-green-500', 'font-semibold');
+                        }
+                    });
+
+                    if (selectedOption) {
+                        if (selectedOption.value === correctAnswer) {
+                            score++;
+                        } else {
+                            const selectedLabel = selectedOption.closest('label');
+                            selectedLabel.classList.remove('border-gray-200', 'hover:bg-gray-50');
+                            selectedLabel.classList.add('bg-red-100', 'border-red-500');
+                        }
+                    }
+
+                    const explanationEl = document.getElementById(`explanation-${questionId}`);
+                    explanationEl.classList.remove('hidden');
+                });
+            });
+
+            scoreEl.textContent = `${score} / ${totalQuestions}`;
+            let feedbackText = '';
+            const percentage = (score / totalQuestions) * 100;
+            if (percentage === 100) {
+                feedbackText = "Xuất sắc! Bạn đã nắm vững tất cả các tình huống.";
+                scoreEl.className = 'text-3xl font-bold my-4 text-green-600';
+            } else if (percentage >= 80) {
+                feedbackText = "Rất tốt! Kiến thức của bạn rất vững chắc.";
+                 scoreEl.className = 'text-3xl font-bold my-4 text-green-500';
+            } else if (percentage >= 50) {
+                feedbackText = "Khá tốt! Hãy xem lại các giải thích để củng cố kiến thức nhé.";
+                 scoreEl.className = 'text-3xl font-bold my-4 text-yellow-500';
+            } else {
+                feedbackText = "Cần cố gắng hơn. Hãy ôn tập kỹ lại các tình huống và giải thích chi tiết.";
+                 scoreEl.className = 'text-3xl font-bold my-4 text-red-500';
+            }
+            feedbackEl.textContent = feedbackText;
+            
+            resultsContainer.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            resetBtn.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function resetQuiz() {
+            const allRadios = quizContainer.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                radio.checked = false;
+                radio.disabled = false;
+                const label = radio.closest('label');
+                label.className = 'flex items-center p-3 rounded-lg border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors duration-200';
+            });
+            
+            const allExplanations = quizContainer.querySelectorAll('.explanation');
+            allExplanations.forEach(exp => exp.classList.add('hidden'));
+
+            resultsContainer.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            resetBtn.classList.add('hidden');
+        }
+
+        submitBtn.addEventListener('click', showResults);
+        resetBtn.addEventListener('click', resetQuiz);
+
+        buildQuiz();
+    </script>
+
+</body>
+</html>
+
+
+
